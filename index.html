@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sri Mokshith Sai</title>
+<meta name="description" content="Sri Mokshith Sai — student with an interest in technology and innovation, building modern, responsive websites and digital experiences.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sri Mokshith Sai">
+<meta property="og:description" content="Sri Mokshith Sai — student with an interest in technology and innovation, building modern, responsive websites and digital experiences.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sri Mokshith Sai — Student, Web Developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0b">
+
+<link rel="stylesheet" href="fonts/google.css">
+<!-- the code and the layout data go first so the image sheet never starves them (three.js only starts after the sheet has landed) -->
+<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="preload" href="data/cosmos.json" as="fetch" crossorigin fetchpriority="high">
+<link rel="preload" href="fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin><!--sheets--><link rel="preload" as="fetch" crossorigin fetchpriority="low" href="atlas/atlas-0.webp?v=1797590996" media="(min-width: 600px) and (min-height: 600px)"><link rel="preload" as="fetch" crossorigin fetchpriority="low" href="atlas/atlas-0-sm.webp?v=1797590996" media="(max-width: 599px), (max-height: 599px)"><!--/sheets-->
+<link rel="stylesheet" href="style.css?v=1797570023">
+<!-- on big screens the type and the boxes grow with the window, so the page keeps the same proportions as on a laptop -->
+<script>(function () { var r = document.documentElement; function z() { r.style.setProperty("--z", Math.max(1, Math.min(innerWidth / 1600, innerHeight / 900)).toFixed(3)) } z(); addEventListener("resize", z) })()</script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<!-- signature: a white pen line traced from Sri's signature, drawn as the portrait settles -->
+<svg class="sig" id="sig" viewBox="0 0 1800 753" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="sig-glowgrad"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g id="sig-rot">
+    <g class="sig-soft" fill="none" stroke="#f2f2f2" stroke-linecap="round" stroke-linejoin="round" opacity="0.2">
+      <path class="sig-pen-soft" d="M256.0 390.0 C264.0 388.5 283.1 387.5 304.1 380.9 C325.1 374.3 353.4 363.0 382.0 350.4 C410.6 337.9 449.6 318.7 475.9 305.6 C502.2 292.6 524.6 281.9 539.7 272.1 C554.8 262.4 558.0 259.2 566.4 247.0 C574.9 234.8 580.4 219.1 590.4 199.1 C600.4 179.2 614.3 149.4 626.3 127.2 C638.3 105.0 651.8 81.5 662.5 66.0 C673.2 50.5 682.1 41.2 690.8 34.2 C699.4 27.1 706.6 25.0 714.4 23.7 C722.3 22.4 730.4 23.8 738.0 26.5 C745.6 29.2 753.8 34.3 759.8 40.0 C765.7 45.7 771.3 53.2 773.8 60.9 C776.3 68.5 777.4 76.9 774.9 85.9 C772.5 95.0 768.1 104.2 759.2 115.2 C750.3 126.2 738.1 137.6 721.4 151.9 C704.6 166.2 682.2 181.2 658.8 201.1 C635.3 221.0 607.1 243.3 580.9 271.1 C554.8 298.9 526.9 334.3 501.8 367.9 C476.8 401.5 451.1 442.6 430.7 472.6 C410.3 502.7 393.2 528.8 379.5 548.1 C365.8 567.4 358.5 576.5 348.6 588.4 C338.6 600.2 330.6 608.8 320.0 619.3 C309.4 629.8 296.8 642.0 285.0 651.4 C273.2 660.8 261.0 669.8 248.9 675.8 C236.9 681.8 225.6 685.6 212.9 687.4 C200.1 689.3 186.6 689.1 172.5 686.7 C158.4 684.2 142.4 679.1 128.2 672.8 C114.1 666.6 99.3 657.5 87.4 649.2 C75.6 641.0 65.3 631.6 57.0 623.1 C48.7 614.7 42.5 606.3 37.4 598.7 C32.2 591.1 28.8 584.1 26.2 577.6 C23.6 571.0 22.5 565.1 22.0 559.2 C21.5 553.2 22.1 547.3 22.9 541.8 C23.8 536.4 25.1 531.0 27.2 526.4 C29.3 521.9 31.4 517.9 35.7 514.3 C40.0 510.7 44.7 507.2 53.1 504.8 C61.5 502.4 71.9 500.0 86.1 499.9 C100.3 499.8 117.5 500.3 138.4 504.1 C159.3 507.8 183.3 513.3 211.5 522.2 C239.7 531.0 274.3 544.5 307.8 557.1 C341.2 569.8 381.3 587.1 412.4 598.2 C443.4 609.3 472.0 619.1 494.1 623.7 C516.1 628.3 530.4 627.9 544.8 625.7 C559.2 623.4 569.2 618.0 580.7 610.2 C592.1 602.4 602.9 591.1 613.6 578.9 C624.2 566.6 635.6 549.5 644.4 536.7 C653.1 523.9 660.9 510.0 666.2 502.2 C671.5 494.5 673.9 491.0 676.1 490.2 C678.3 489.5 678.9 493.5 679.2 497.9 C679.6 502.4 679.0 509.2 678.2 517.1 C677.5 525.0 675.4 534.8 674.5 545.3 C673.6 555.8 672.5 568.9 672.6 579.9 C672.8 591.0 674.1 603.0 675.3 611.5 C676.5 620.0 678.7 626.6 679.9 630.8 C681.1 635.0 682.0 636.6 682.6 636.9 C683.2 637.2 683.3 636.1 683.6 632.8 C683.9 629.4 684.3 624.8 684.5 616.8 C684.7 608.9 684.8 596.7 684.6 585.1 C684.3 573.4 683.5 557.9 683.1 546.8 C682.7 535.6 682.0 525.8 682.2 518.2 C682.3 510.6 682.9 506.2 684.1 501.4 C685.2 496.5 687.0 493.0 689.2 489.1 C691.5 485.2 694.4 481.2 697.7 477.9 C700.9 474.6 704.8 470.9 708.8 469.2 C712.8 467.6 717.0 466.3 721.6 467.8 C726.1 469.2 731.2 472.4 736.2 477.9 C741.3 483.4 746.9 491.7 751.9 500.7 C756.8 509.7 763.6 526.8 766.0 532.0"/>
+      <path class="sig-pen-soft" d="M757.0 498.0 C758.0 494.7 759.9 484.9 762.9 478.4 C765.9 471.9 769.5 465.3 774.9 459.1 C780.3 452.8 787.8 446.0 795.2 440.7 C802.7 435.4 811.8 430.3 819.4 427.1 C827.1 423.8 834.6 421.8 841.2 421.0 C847.9 420.2 853.6 420.5 859.2 422.1 C864.8 423.7 869.9 426.0 874.9 430.6 C879.9 435.1 884.6 440.7 889.2 449.4 C893.7 458.0 897.9 470.2 902.2 482.6 C906.5 494.9 910.8 511.3 915.1 523.4 C919.3 535.4 923.8 547.0 927.9 555.0 C931.9 563.0 935.8 567.3 939.5 571.4 C943.2 575.5 946.0 577.8 950.0 579.6 C954.0 581.4 957.5 583.1 963.5 582.3 C969.5 581.5 977.1 579.4 986.1 574.9 C995.1 570.4 1006.2 563.6 1017.4 555.4 C1028.6 547.2 1040.8 537.3 1053.2 525.8 C1065.6 514.2 1078.9 500.8 1091.7 486.2 C1104.5 471.7 1118.1 455.1 1130.0 438.7 C1141.9 422.2 1153.4 403.7 1162.9 387.5 C1172.3 371.3 1180.3 354.6 1186.6 341.3 C1192.9 328.0 1197.1 318.2 1200.8 307.8 C1204.4 297.3 1206.6 290.0 1208.5 278.6 C1210.4 267.3 1211.5 253.4 1211.9 239.7 C1212.2 225.9 1211.5 208.4 1210.6 196.1 C1209.6 183.8 1207.8 172.7 1206.1 166.0 C1204.4 159.3 1202.4 156.5 1200.3 155.8 C1198.3 155.2 1195.8 156.8 1193.8 162.1 C1191.8 167.3 1189.2 175.0 1188.4 187.2 C1187.6 199.4 1187.5 217.4 1188.9 235.2 C1190.4 253.0 1193.8 275.2 1197.2 294.0 C1200.7 312.8 1205.6 330.1 1209.6 347.8 C1213.7 365.5 1218.3 381.6 1221.6 400.1 C1224.9 418.5 1228.1 438.5 1229.6 458.6 C1231.1 478.7 1231.2 501.2 1230.6 520.7 C1230.1 540.2 1228.0 560.6 1226.3 575.5 C1224.7 590.4 1223.1 602.0 1220.8 610.1 C1218.4 618.3 1216.9 621.3 1212.3 624.4 C1207.7 627.4 1201.1 628.0 1192.9 628.5 C1184.8 629.0 1172.6 628.5 1163.6 627.4 C1154.7 626.2 1144.8 624.0 1139.2 621.7 C1133.6 619.4 1130.5 616.3 1129.8 613.5 C1129.2 610.7 1129.4 607.6 1135.2 604.9 C1141.1 602.1 1144.4 599.4 1165.1 597.0 C1185.9 594.6 1209.2 592.7 1259.7 590.4 C1310.2 588.1 1381.9 586.0 1468.1 583.3 C1554.3 580.6 1725.5 575.6 1777.0 574.0"/>
+    </g>
+    <g fill="none" stroke="#f2f2f2" stroke-linecap="round" stroke-linejoin="round">
+      <path class="sig-pen" d="M256.0 390.0 C264.0 388.5 283.1 387.5 304.1 380.9 C325.1 374.3 353.4 363.0 382.0 350.4 C410.6 337.9 449.6 318.7 475.9 305.6 C502.2 292.6 524.6 281.9 539.7 272.1 C554.8 262.4 558.0 259.2 566.4 247.0 C574.9 234.8 580.4 219.1 590.4 199.1 C600.4 179.2 614.3 149.4 626.3 127.2 C638.3 105.0 651.8 81.5 662.5 66.0 C673.2 50.5 682.1 41.2 690.8 34.2 C699.4 27.1 706.6 25.0 714.4 23.7 C722.3 22.4 730.4 23.8 738.0 26.5 C745.6 29.2 753.8 34.3 759.8 40.0 C765.7 45.7 771.3 53.2 773.8 60.9 C776.3 68.5 777.4 76.9 774.9 85.9 C772.5 95.0 768.1 104.2 759.2 115.2 C750.3 126.2 738.1 137.6 721.4 151.9 C704.6 166.2 682.2 181.2 658.8 201.1 C635.3 221.0 607.1 243.3 580.9 271.1 C554.8 298.9 526.9 334.3 501.8 367.9 C476.8 401.5 451.1 442.6 430.7 472.6 C410.3 502.7 393.2 528.8 379.5 548.1 C365.8 567.4 358.5 576.5 348.6 588.4 C338.6 600.2 330.6 608.8 320.0 619.3 C309.4 629.8 296.8 642.0 285.0 651.4 C273.2 660.8 261.0 669.8 248.9 675.8 C236.9 681.8 225.6 685.6 212.9 687.4 C200.1 689.3 186.6 689.1 172.5 686.7 C158.4 684.2 142.4 679.1 128.2 672.8 C114.1 666.6 99.3 657.5 87.4 649.2 C75.6 641.0 65.3 631.6 57.0 623.1 C48.7 614.7 42.5 606.3 37.4 598.7 C32.2 591.1 28.8 584.1 26.2 577.6 C23.6 571.0 22.5 565.1 22.0 559.2 C21.5 553.2 22.1 547.3 22.9 541.8 C23.8 536.4 25.1 531.0 27.2 526.4 C29.3 521.9 31.4 517.9 35.7 514.3 C40.0 510.7 44.7 507.2 53.1 504.8 C61.5 502.4 71.9 500.0 86.1 499.9 C100.3 499.8 117.5 500.3 138.4 504.1 C159.3 507.8 183.3 513.3 211.5 522.2 C239.7 531.0 274.3 544.5 307.8 557.1 C341.2 569.8 381.3 587.1 412.4 598.2 C443.4 609.3 472.0 619.1 494.1 623.7 C516.1 628.3 530.4 627.9 544.8 625.7 C559.2 623.4 569.2 618.0 580.7 610.2 C592.1 602.4 602.9 591.1 613.6 578.9 C624.2 566.6 635.6 549.5 644.4 536.7 C653.1 523.9 660.9 510.0 666.2 502.2 C671.5 494.5 673.9 491.0 676.1 490.2 C678.3 489.5 678.9 493.5 679.2 497.9 C679.6 502.4 679.0 509.2 678.2 517.1 C677.5 525.0 675.4 534.8 674.5 545.3 C673.6 555.8 672.5 568.9 672.6 579.9 C672.8 591.0 674.1 603.0 675.3 611.5 C676.5 620.0 678.7 626.6 679.9 630.8 C681.1 635.0 682.0 636.6 682.6 636.9 C683.2 637.2 683.3 636.1 683.6 632.8 C683.9 629.4 684.3 624.8 684.5 616.8 C684.7 608.9 684.8 596.7 684.6 585.1 C684.3 573.4 683.5 557.9 683.1 546.8 C682.7 535.6 682.0 525.8 682.2 518.2 C682.3 510.6 682.9 506.2 684.1 501.4 C685.2 496.5 687.0 493.0 689.2 489.1 C691.5 485.2 694.4 481.2 697.7 477.9 C700.9 474.6 704.8 470.9 708.8 469.2 C712.8 467.6 717.0 466.3 721.6 467.8 C726.1 469.2 731.2 472.4 736.2 477.9 C741.3 483.4 746.9 491.7 751.9 500.7 C756.8 509.7 763.6 526.8 766.0 532.0"/>
+      <path class="sig-pen" d="M757.0 498.0 C758.0 494.7 759.9 484.9 762.9 478.4 C765.9 471.9 769.5 465.3 774.9 459.1 C780.3 452.8 787.8 446.0 795.2 440.7 C802.7 435.4 811.8 430.3 819.4 427.1 C827.1 423.8 834.6 421.8 841.2 421.0 C847.9 420.2 853.6 420.5 859.2 422.1 C864.8 423.7 869.9 426.0 874.9 430.6 C879.9 435.1 884.6 440.7 889.2 449.4 C893.7 458.0 897.9 470.2 902.2 482.6 C906.5 494.9 910.8 511.3 915.1 523.4 C919.3 535.4 923.8 547.0 927.9 555.0 C931.9 563.0 935.8 567.3 939.5 571.4 C943.2 575.5 946.0 577.8 950.0 579.6 C954.0 581.4 957.5 583.1 963.5 582.3 C969.5 581.5 977.1 579.4 986.1 574.9 C995.1 570.4 1006.2 563.6 1017.4 555.4 C1028.6 547.2 1040.8 537.3 1053.2 525.8 C1065.6 514.2 1078.9 500.8 1091.7 486.2 C1104.5 471.7 1118.1 455.1 1130.0 438.7 C1141.9 422.2 1153.4 403.7 1162.9 387.5 C1172.3 371.3 1180.3 354.6 1186.6 341.3 C1192.9 328.0 1197.1 318.2 1200.8 307.8 C1204.4 297.3 1206.6 290.0 1208.5 278.6 C1210.4 267.3 1211.5 253.4 1211.9 239.7 C1212.2 225.9 1211.5 208.4 1210.6 196.1 C1209.6 183.8 1207.8 172.7 1206.1 166.0 C1204.4 159.3 1202.4 156.5 1200.3 155.8 C1198.3 155.2 1195.8 156.8 1193.8 162.1 C1191.8 167.3 1189.2 175.0 1188.4 187.2 C1187.6 199.4 1187.5 217.4 1188.9 235.2 C1190.4 253.0 1193.8 275.2 1197.2 294.0 C1200.7 312.8 1205.6 330.1 1209.6 347.8 C1213.7 365.5 1218.3 381.6 1221.6 400.1 C1224.9 418.5 1228.1 438.5 1229.6 458.6 C1231.1 478.7 1231.2 501.2 1230.6 520.7 C1230.1 540.2 1228.0 560.6 1226.3 575.5 C1224.7 590.4 1223.1 602.0 1220.8 610.1 C1218.4 618.3 1216.9 621.3 1212.3 624.4 C1207.7 627.4 1201.1 628.0 1192.9 628.5 C1184.8 629.0 1172.6 628.5 1163.6 627.4 C1154.7 626.2 1144.8 624.0 1139.2 621.7 C1133.6 619.4 1130.5 616.3 1129.8 613.5 C1129.2 610.7 1129.4 607.6 1135.2 604.9 C1141.1 602.1 1144.4 599.4 1165.1 597.0 C1185.9 594.6 1209.2 592.7 1259.7 590.4 C1310.2 588.1 1381.9 586.0 1468.1 583.3 C1554.3 580.6 1725.5 575.6 1777.0 574.0"/>
+    </g>
+    <circle id="sig-glow" r="18" fill="url(#sig-glowgrad)" opacity="0"/>
+    <circle id="sig-tip" r="3.2" fill="#fff" opacity="0"/>
+  </g>
+</svg>
+
+<!-- top row: the symbol, then a few labelled facts like a gallery card -->
+<header class="topbar">
+  <a class="mark" href="#" id="home" aria-label="Home"><img class="logo" src="logo.png" alt="" width="48" height="41"></a>
+  <div class="col col-go" data-go="about" title="About"><span class="k">Currently:</span><span class="v">Student, Web Developer</span></div>
+  <div class="col col-place col-go" data-go="about" title="About"><span class="k">Based in:</span><span class="v">India</span></div>
+  <div class="col col-nav"><span class="k">Navigation:</span><span class="v"><button type="button" id="selected-open">Selected</button>, <button type="button" id="work-open">Work</button>, <button type="button" id="about-open">About</button>, <button type="button" id="contact-open">Contact</button></span></div>
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mnav"><span>Menu</span><i aria-hidden="true"></i></button>
+</header>
+<!-- phones: the intro, the facts and the navigation live in a menu behind the top-right button -->
+<div class="mnav" id="mnav" hidden>
+  <nav class="mnav-links">
+    <button type="button" data-go="selected">Selected work</button>
+    <button type="button" data-go="work">Work</button>
+    <button type="button" data-go="about">About</button>
+    <button type="button" data-go="contact">Contact</button>
+  </nav>
+  <p class="mnav-lead">I am Yeluri Sri Mokshith Sai, a student with a strong interest in technology, and innovation. I enjoy exploring how modern technology work to create meaningful solutions.</p>
+  <div class="mnav-facts">
+    <div><span class="k">Currently:</span><span class="v">Student, Web Developer</span></div>
+    <div><span class="k">Based in:</span><span class="v">India</span></div>
+  </div>
+</div>
+
+
+<!-- the name, big along the bottom; it slides away as you fly in -->
+<section class="hero" id="intro">
+  <div class="hero-row">
+    <p class="lead">I am Yeluri Sri Mokshith Sai, a student with a strong interest in technology, and innovation. I enjoy exploring how modern technology work to create meaningful solutions.</p>
+    <button type="button" class="start" id="start"><span>Explore the work</span><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+  </div>
+  <h1 class="bigname" id="bigname">Sri Mokshith Sai</h1>
+</section>
+
+<!-- while flying: the piece in front of you, and the way back -->
+<div class="flybar">
+  <button class="now" id="now" type="button" aria-live="polite"><span class="now-i" id="now-i"></span><span class="now-txt"><span class="now-t" id="now-t"></span><span class="now-s" id="now-s"></span></span></button>
+  <div class="flyright"><span id="seen"></span><button id="back" type="button"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6.5A5 5 0 1 1 3 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.2 2.8v3.9h3.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to home</button></div>
+</div>
+
+<!-- the glass box: opens on the left with a project or the about page; the portrait moves to the space beside it -->
+<aside class="box" id="box" data-view="closed">
+  <section class="view v-project" aria-labelledby="p-title">
+    <div class="v-head">
+      <button type="button" class="back-link" data-close aria-label="Close"><svg class="ic-back" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ic-x" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Close</span></button>
+      <div class="v-acts">
+        <button type="button" class="back-link copy-link" id="p-copy" aria-label="Copy a link to this work"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4a2.8 2.8 0 0 0 4 0l2.2-2.2a2.8 2.8 0 0 0-4-4l-.9.9M9.4 6.6a2.8 2.8 0 0 0-4 0L3.2 8.8a2.8 2.8 0 0 0 4 4l.9-.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Copy link</span></button>
+        <a class="link" id="p-link" target="_blank" rel="noopener" hidden>Open link</a>
+      </div>
+    </div>
+    <div class="p-scroll p-fit" id="p-scroll">
+      <p class="p-kind"><span id="p-src"></span><span class="p-count" id="p-count"></span></p>
+      <h2 id="p-title"></h2>
+      <p class="desc" id="p-desc"></p>
+      <ul class="tags" id="p-tags"></ul>
+      <!-- the piece you clicked; the box takes its width from it, the height never changes -->
+      <div class="stage" id="p-stage"><div class="gallery" id="p-gallery"></div></div>
+      <aside class="p-cta" aria-label="Start a project">
+        <div class="p-cta-txt">
+          <p class="p-cta-k">Have something in mind?</p>
+          <h3 class="p-cta-t">Let's make the next one yours.</h3>
+        </div>
+        <div class="p-cta-row">
+          <a class="p-cta-btn" href="/?open=contact" data-contact>Start a project</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="view v-selected" aria-labelledby="selected-title">
+    <div class="v-head">
+      <button type="button" class="back-link" data-about-close><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Close</button>
+      <p class="src">Selected work</p>
+    </div>
+    <div class="p-scroll">
+      <h2 id="selected-title">A few to start with.</h2>
+      <p class="body">Selected work, collected in one place. Pick one and the flight takes you straight to it.</p>
+      <ol class="sel-list" id="sel-list"></ol>
+      <p class="sel-foot">Or <button type="button" class="sel-all" id="sel-all">fly through everything</button>, <span id="sel-count">-</span> works in the order they were made.</p>
+    </div>
+  </section>
+
+  <section class="view v-about" aria-labelledby="about-title">
+    <div class="v-head">
+      <button type="button" class="back-link" data-about-close><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Close</button>
+      <p class="src">About</p>
+    </div>
+    <div class="p-scroll">
+      <h2 id="about-title">About Me</h2>
+      <p class="body">I am Yeluri Sri Mokshith Sai, a student with a strong interest in technology, and innovation. I enjoy exploring how modern technology work to create meaningful solutions.</p>
+      <p class="body">I am also the mind behind several projects, where I work on website design and development, creating modern, responsive, and visually engaging digital experiences.</p>
+      <div class="facts">
+        <div><p class="label">On this page</p><p id="count">-</p></div>
+        <div><p class="label">Contact</p><p><button type="button" class="go-work" data-contact>Send me a message</button></p></div>
+      </div>
+      <aside class="p-cta about-cta" aria-label="Start a project">
+        <div class="p-cta-txt">
+          <p class="p-cta-k">Have something in mind?</p>
+          <h3 class="p-cta-t">Let's make the next one yours.</h3>
+        </div>
+        <div class="p-cta-row">
+          <a class="p-cta-btn" href="/?open=contact" data-contact>Start a project</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <!-- start a project: a short brief, in the same box -->
+  <section class="view v-contact" aria-labelledby="c-title">
+    <div class="v-head">
+      <button type="button" class="back-link" data-about-close><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Close</button>
+      <p class="src">Start a project</p>
+    </div>
+    <div class="p-scroll c-scroll">
+      <form class="cform" id="cform" novalidate>
+        <h2 id="c-title">Tell me what you're building.</h2>
+        <p class="c-sub">Tell me a little about your project and I'll get back to you.</p>
+        <div class="c-row">
+          <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label class="field"><span>Company or website</span><input name="company" autocomplete="organization"></label>
+        <fieldset class="field"><legend>What do you need?</legend><div class="chips"><label class="chip"><input type="checkbox" name="need" value="Website"><span>Website</span></label><label class="chip"><input type="checkbox" name="need" value="Landing page"><span>Landing page</span></label><label class="chip"><input type="checkbox" name="need" value="Web app"><span>Web app</span></label><label class="chip"><input type="checkbox" name="need" value="Redesign"><span>Redesign</span></label><label class="chip"><input type="checkbox" name="need" value="Something else"><span>Something else</span></label></div></fieldset>
+        <fieldset class="field"><legend>Budget</legend><div class="chips"><label class="chip"><input type="radio" name="budget" value="Under ₹50k"><span>Under ₹50k</span></label><label class="chip"><input type="radio" name="budget" value="₹50k to ₹1L"><span>₹50k to ₹1L</span></label><label class="chip"><input type="radio" name="budget" value="₹1L to ₹3L"><span>₹1L to ₹3L</span></label><label class="chip"><input type="radio" name="budget" value="₹3L+"><span>₹3L+</span></label><label class="chip"><input type="radio" name="budget" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+        <label class="field"><span>About the project</span><textarea name="message" rows="3" required placeholder="What the company does, what you need and when."></textarea></label>
+        <div class="c-foot">
+          <button type="submit" class="p-cta-btn c-send">Send the brief</button>
+          <p class="c-note">Or write to <span id="c-email">srimokshithsai2011@gmail.com</span></p>
+        </div>
+        <p class="c-err" id="c-err" role="alert"></p>
+      </form>
+      <div class="c-done" id="c-done" hidden>
+        <h2>Thank you<span id="c-name"></span>.</h2>
+        <p class="c-sub" id="c-done-txt">Your email app should open with the brief filled in — just press send.</p>
+        <button type="button" class="p-cta-alt" data-about-close>Back to the work</button>
+      </div>
+    </div>
+  </section>
+</aside>
+
+<div class="hud" id="hud" hidden><span id="hud-label"></span></div>
+<div class="loader" id="loader" aria-label="Loading">
+  <svg class="ld-mark" viewBox="0 0 744 640" aria-hidden="true">
+    <defs>
+      <mask id="ld-m1" maskUnits="userSpaceOnUse" x="-100" y="-100" width="944" height="840"><path class="ld-pen ld-p1" d="M 194.5 -40 L 194.5 690" pathLength="1"/></mask>
+      <mask id="ld-m2" maskUnits="userSpaceOnUse" x="-100" y="-100" width="944" height="840"><path class="ld-pen ld-p2" d="M 467.5 -40 L 467.5 690" pathLength="1"/></mask>
+    </defs>
+    <image href="logo-part1.png" width="744" height="640" mask="url(#ld-m1)"/>
+    <image href="logo-part2.png" width="744" height="640" mask="url(#ld-m2)"/>
+    <image class="ld-full" href="logo.png" width="744" height="640"/>
+  </svg>
+</div>
+
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module" src="app.js?v=1797570023"></script>
+</body>
+</html>
