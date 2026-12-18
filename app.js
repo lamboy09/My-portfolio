@@ -977,7 +977,7 @@ function openProject(pi, mi) {
   const p = D.projects[pi]
   openId = workId(pi, mi)
   afterPaint(() => { setUrl(openId); document.title = p.t && p.t !== "-" ? `${p.t} · ${BASE_TITLE}` : BASE_TITLE })
-  const cb = $("#p-copy"); cb.classList.remove("done"); cb.lastElementChild.textContent = "Copy link"
+  const cb = $("#p-copy"); clearTimeout(copyTimer); cb.classList.remove("done"); cb.lastElementChild.textContent = "Copy link"
   panelOpen = true; aboutOpen = false; closeAcc = 0
   $("#p-src").textContent = p.k || ""
   $("#p-title").textContent = p.t
@@ -1118,23 +1118,33 @@ $("#start").addEventListener("click", () => { closeAbout(); closeProject(); targ
 const toast = document.createElement("div"); toast.className = "copy-toast"; document.body.appendChild(toast)
 function showToast(t) { toast.textContent = t; toast.classList.add("on"); clearTimeout(showToast.k); showToast.k = setTimeout(() => toast.classList.remove("on"), 1800) }
 function copySync(text) {
+  const prev = document.activeElement
   const t = document.createElement("textarea")
-  t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px"
+  t.value = text; t.setAttribute("readonly", ""); t.setAttribute("aria-hidden", "true"); t.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px"
   document.body.appendChild(t)
-  const r = document.createRange(); r.selectNodeContents(t); const s = getSelection(); s.removeAllRanges(); s.addRange(r)
-  t.setSelectionRange(0, text.length)
+  t.focus({ preventScroll: true })
+  t.select(); t.setSelectionRange(0, text.length)   // focus + select are what make execCommand("copy") actually copy the text
   let ok = false; try { ok = document.execCommand("copy") } catch {}
-  t.remove(); s.removeAllRanges()
+  t.remove()
+  if (prev && prev.focus && prev !== document.body) { try { prev.focus({ preventScroll: true }) } catch {} }
   return ok
 }
+function workUrl(id) {
+  try { const u = new URL(location.href); u.search = ""; if (id) u.searchParams.set("work", id); u.hash = ""; return u.href } catch { return location.origin + location.pathname + "?work=" + id }
+}
+let copyTimer = 0
 $("#p-copy").addEventListener("click", (e) => {
   e.preventDefault(); e.stopPropagation()
-  const b = $("#p-copy"), url = location.origin + location.pathname + "?work=" + openId
-  const done = () => { b.classList.add("done"); b.lastElementChild.textContent = "Link copied"; showToast("Link copied"); setTimeout(() => { b.classList.remove("done"); b.lastElementChild.textContent = "Copy link" }, 2000) }
-  if (copySync(url)) { done(); return }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => { if (navigator.share) navigator.share({ url, title: document.title }).catch(() => {}); else prompt("Copy this link", url) })
-  else if (navigator.share) navigator.share({ url, title: document.title }).catch(() => {})
-  else prompt("Copy this link", url)
+  const b = $("#p-copy"), url = workUrl(openId)
+  const done = () => {
+    clearTimeout(copyTimer)
+    b.classList.add("done"); b.lastElementChild.textContent = "Link copied"; showToast("Link copied")
+    copyTimer = setTimeout(() => { b.classList.remove("done"); b.lastElementChild.textContent = "Copy link" }, 2000)
+  }
+  const fallback = () => { if (navigator.share) navigator.share({ url, title: document.title }).catch(() => {}); else { showToast("Copy this link"); prompt("Copy this link", url) } }
+  const legacy = () => { if (copySync(url)) done(); else fallback() }
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) navigator.clipboard.writeText(url).then(done, legacy)
+  else legacy()
 })
 $("#home").addEventListener("click", (e) => { e.preventDefault(); closeProject(); closeAbout(); backToPortrait() })
 // phones: the menu (intro, facts and navigation)
