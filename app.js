@@ -969,6 +969,7 @@ function baseView() { return "closed" }
 // every work has a stable link: ?work=<id> (the id is its image file name)
 const workId = (pi, mi) => { const j = D.images.findIndex((im) => im[0] === pi && im[1] === mi); return j < 0 ? "" : D.images[j][4].split("/").pop().replace(/\.\w+$/, "") }
 let openId = ""
+let openUrl = ""          // the live project link for the open card (falls back to this site's deep link)
 const BASE_TITLE = document.title
 function setUrl(id) { try { const u = new URL(location.href); if (id) u.searchParams.set("work", id); else u.searchParams.delete("work"); history.replaceState(null, "", u) } catch {} }
 // work that doesn't change what you see waits until the click has been painted (keeps taps feeling instant)
@@ -976,6 +977,7 @@ const afterPaint = (fn) => requestAnimationFrame(() => setTimeout(fn, 0))
 function openProject(pi, mi) {
   const p = D.projects[pi]
   openId = workId(pi, mi)
+  openUrl = p.u || workUrl(openId)
   afterPaint(() => { setUrl(openId); document.title = p.t && p.t !== "-" ? `${p.t} · ${BASE_TITLE}` : BASE_TITLE })
   const cb = $("#p-copy"); clearTimeout(copyTimer); cb.classList.remove("done"); cb.lastElementChild.textContent = "Copy link"
   panelOpen = true; aboutOpen = false; closeAcc = 0
@@ -1135,7 +1137,7 @@ function workUrl(id) {
 let copyTimer = 0
 $("#p-copy").addEventListener("click", (e) => {
   e.preventDefault(); e.stopPropagation()
-  const b = $("#p-copy"), url = workUrl(openId)
+  const b = $("#p-copy"), url = openUrl || workUrl(openId)
   const done = () => {
     clearTimeout(copyTimer)
     b.classList.add("done"); b.lastElementChild.textContent = "Link copied"; showToast("Link copied")
